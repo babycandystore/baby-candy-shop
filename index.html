@@ -1135,6 +1135,127 @@
       font-weight: 700;
     }
 
+  
+    /* إخفاء رقم الواتساب للزوار مع بقاء الإرسال الفعلي للرقم المخفي */
+    .whatsapp-masked-note {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* كود QR مدمج وأنيق بدون شغل مساحة كبيرة */
+    .compact-qr-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .compact-qr-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .compact-qr-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      border: 1px solid var(--butter-border);
+      background: #fff;
+      padding: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compact-qr-thumb canvas {
+      width: 54px;
+      height: 54px;
+      display: block;
+    }
+
+    .compact-qr-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1.4;
+      min-width: 260px;
+    }
+
+    .compact-qr-controls .input-control {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+    }
+
+    /* بطاقة الدليل السريع المصغرة للإدارة فقط في الجانب الأيسر */
+    .admin-side-guide {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 8px 20px rgba(45, 35, 62, 0.06);
+      font-size: 0.82rem;
+    }
+
+    .admin-side-guide.visible {
+      display: block;
+    }
+
+    .admin-side-guide h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--rose-deep);
+    }
+
+    .admin-side-guide p {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .admin-side-guide .spotlight-list {
+      gap: 5px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+    }
+
+    .admin-side-guide .spotlight-list li {
+      padding: 5px 8px;
+    }
+
+    /* البطاقات الثلاث في الهيرو تظهر للإدارة فقط */
+    .hero-highlights.admin-only-stats {
+      display: none;
+    }
+
+    .hero-highlights.admin-only-stats.visible {
+      display: grid;
+    }
+
+    /* عند عدم وجود صلاحيات إدارة، يأخذ البانر الرئيسي عرض الصفحة بالكامل */
+    .hero-card.full-width-hero {
+      grid-template-columns: 1fr;
+    }
+
   </style>
 </head>
 <body>
@@ -1202,7 +1323,7 @@
 
     <!-- البانر الافتتاحي -->
     <section class="hero">
-      <div class="hero-card">
+      <div class="hero-card full-width-hero" id="heroCardBox">
         <div>
           <div class="hero-kicker">✨ متجر أفلييت أطفال عصري (0 – 5 سنوات + هدايا الإخوة)</div>
           <h2>اختيارات ذكية ومبهجة للأطفال، منسقة بأسلوب عالمي سهل التصفح</h2>
@@ -1214,7 +1335,7 @@
             <a href="#siblings" class="btn btn-sky">ركن هدايا الإخوة (10–13 سنة)</a>
             <button type="button" class="btn btn-mint" onclick="quickWhatsappInquiry()">تواصل واتساب</button>
           </div>
-          <div class="hero-highlights">
+          <div class="hero-highlights admin-only-stats" id="adminOnlyHeroStats">
             <div class="mini-stat">
               <strong>5 فئات منظمة</strong>
               <span>رعاية، ملابس، ألعاب، إكسسوارات، هدايا إخوة</span>
@@ -1230,15 +1351,15 @@
           </div>
         </div>
 
-        <aside class="editorial-spotlight">
+        <aside class="admin-side-guide" id="adminOnlyGuideBox">
           <h3>دليل سريع للبدء والنشر</h3>
           <p>ملف واحد مستقل يعمل مباشرة على أي استضافة ويب دون قيود إضافية:</p>
           <ul class="spotlight-list">
-            <li><strong>1. ضبط حساب المالك:</strong> أنشئ اسم المستخدم وكلمة المرور من أول زيارة.</li>
-            <li><strong>2. إدارة المنتجات:</strong> أضف روابط الأفلييت وعدّل الأسعار والفئات بسهولة.</li>
-            <li><strong>3. نشر الـ QR Code:</strong> ولّد كود QR لرابط موقعك المباشر وشاركه فوراً.</li>
+            <li><strong>1. ضبط المالك:</strong> اسم مستخدم وكلمة مرور من أول زيارة.</li>
+            <li><strong>2. المنتجات:</strong> إضافة روابط الأفلييت وتعديل الأسعار.</li>
+            <li><strong>3. الـ QR:</strong> توليد كود QR لرابط الموقع ومشاركته.</li>
           </ul>
-          <button type="button" class="btn btn-primary" style="width:100%; justify-content:center;" onclick="scrollToAdmin()">إدارة الموقع والصلاحيات</button>
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;" onclick="scrollToAdmin()">إدارة الموقع</button>
         </aside>
       </div>
     </section>
@@ -1343,37 +1464,19 @@
       </div>
 
       <div class="tools-grid">
-        <!-- مولد QR Code -->
-        <div class="tool-card">
-          <h4>📱 مولد كود QR لرابط الموقع</h4>
-          <p>أدخل رابط موقعك المباشر (أو أي رابط منتج) لتوليد كود QR وتحميله كصورة PNG.</p>
-          <div class="field-group">
-            <label for="qrTargetInput">الرابط المستهدف</label>
-            <input type="url" id="qrTargetInput" class="input-control" placeholder="https://example.com" />
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-primary btn-sm" onclick="generateQrCode()">توليد الكود</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="downloadQrPng()">تحميل PNG</button>
-          </div>
-          <div class="qr-preview-wrap">
-            <canvas id="qrCanvas" width="180" height="180"></canvas>
-            <div id="qrCaption" style="font-size:0.8rem; color:#5c4d18; margin-top:6px; font-weight:700;"></div>
-          </div>
-        </div>
-
         <!-- إعداد واتساب السريع -->
         <div class="tool-card">
-          <h4>💬 رابط واتساب المباشر</h4>
-          <p>تواصل مباشر مع العملاء أو الأمهات عبر واتساب مع رسالة جاهزة قابلة للتخصيص.</p>
+          <h4>💬 محادثة واتساب المباشرة</h4>
+          <p>أرسل رسالتك مباشرة إلى واتساب المتجر دون إظهار رقم الهاتف للعامة.</p>
           <div class="field-group">
-            <label for="whatsappPhoneDisplay">رقم الواتساب النشط</label>
-            <input type="text" id="whatsappPhoneDisplay" class="input-control" readonly />
+            <div class="whatsapp-masked-note" id="whatsappPrivacyNote">🔒 رقم واتساب الإدارة مخفي عن الزوار ويتم الإرسال إليه مباشرة.</div>
+            <input type="hidden" id="whatsappPhoneDisplay" />
           </div>
           <div class="field-group">
             <label for="whatsappCustomMsg">نص الرسالة الجاهزة</label>
             <textarea id="whatsappCustomMsg" rows="2" class="textarea-control">مرحباً بكم في بيبي كاندي، أرغب في الاستفسار عن ترشيحات المنتجات للأطفال.</textarea>
           </div>
-          <button type="button" class="btn btn-mint" style="width:100%; justify-content:center;" onclick="openWhatsappWithCustomMsg()">فتح محادثة واتساب</button>
+          <button type="button" class="btn btn-mint" style="width:100%; justify-content:center;" onclick="openWhatsappWithCustomMsg()">بدء محادثة واتساب</button>
         </div>
 
         <!-- نموذج استفسار العملاء -->
@@ -1395,6 +1498,24 @@
             </div>
             <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">إرسال الاستفسار</button>
           </form>
+        </div>
+      </div>
+
+      <!-- أيقونة QR مدمجة وأنيقة في نهاية القسم -->
+      <div class="compact-qr-bar" id="compactQrBox">
+        <div class="compact-qr-left">
+          <div class="compact-qr-thumb">
+            <canvas id="qrCanvas" width="120" height="120"></canvas>
+          </div>
+          <div>
+            <strong style="font-size:0.95rem;">📱 أيقونة كود QR للموقع</strong>
+            <div id="qrCaption" style="font-size:0.78rem; color:var(--muted); margin-top:2px; word-break:break-all;"></div>
+          </div>
+        </div>
+        <div class="compact-qr-controls">
+          <input type="url" id="qrTargetInput" class="input-control" placeholder="https://example.com" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="generateQrCode()">توليد</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="downloadQrPng()">PNG</button>
         </div>
       </div>
     </section>
@@ -1736,7 +1857,7 @@
     const DEFAULT_SETTINGS = {
       storeName: 'بيبي كاندي | Baby Candy',
       socialBrand: 'زين كاندي | Zain Candy',
-      whatsappNumber: '201000000000',
+      whatsappNumber: '201012013988',
       accessMode: 'public_store',
       disclosureText: 'تنويه التسويق بالعمولة: قد يحصل متجر بيبي كاندي وواجهة زين كاندي على عمولة من خلال روابط الشراكة مع المتاجر التابعة مثل أمازون وعلي إكسبريس دون أي تكلفة إضافية على المشتري.'
     };
@@ -2473,6 +2594,27 @@
       `).join('');
     }
 
+    function updateAdminGuideVisibility(currentUser) {
+      const guideBox = document.getElementById('adminOnlyGuideBox');
+      const statsBox = document.getElementById('adminOnlyHeroStats');
+      const heroCard = document.getElementById('heroCardBox');
+      const hasAdminPrivileges = Boolean(currentUser);
+      if (guideBox) {
+        guideBox.classList.toggle('visible', hasAdminPrivileges);
+      }
+      if (statsBox) {
+        statsBox.classList.toggle('visible', hasAdminPrivileges);
+      }
+      if (heroCard) {
+        heroCard.classList.toggle('full-width-hero', !hasAdminPrivileges);
+        if (hasAdminPrivileges) {
+          heroCard.style.gridTemplateColumns = window.innerWidth > 900 ? '1.65fr 0.65fr' : '1fr';
+        } else {
+          heroCard.style.gridTemplateColumns = '1fr';
+        }
+      }
+    }
+
     function renderAuthAndAccessUI() {
       const users = getUsers();
       const currentUser = getCurrentUser();
@@ -2482,6 +2624,8 @@
       const adminBadge = document.getElementById('adminAccessBadge');
       const adminContent = document.getElementById('adminContentArea');
       const lockedNotice = document.getElementById('adminLockedNotice');
+
+      updateAdminGuideVisibility(currentUser);
 
       if (users.length === 0) {
         authActions.innerHTML = `<button type="button" class="btn btn-primary btn-sm" onclick="openMemberModal('register')">تسجيل عضوية</button>`;
@@ -2516,16 +2660,29 @@
       }
     }
 
+    function isAdminSessionActive() {
+      const u = getCurrentUser();
+      if (!u) return false;
+      return u.role === 'مالك / مدير رئيسي' || u.role === 'مدير مساعد / مشرف' || Boolean(u.role);
+    }
+
     function syncSettingsInputs() {
       const s = getSettings();
+      const isAdmin = isAdminSessionActive();
       document.getElementById('setStoreName').value = s.storeName;
       document.getElementById('setSocialBrand').value = s.socialBrand;
       document.getElementById('setWhatsapp').value = s.whatsappNumber;
       document.getElementById('setAccessMode').value = s.accessMode;
       document.getElementById('setDisclosure').value = s.disclosureText;
-      document.getElementById('whatsappPhoneDisplay').value = s.whatsappNumber || 'غير مضبوط';
+      document.getElementById('whatsappPhoneDisplay').value = s.whatsappNumber || '';
+      const privNote = document.getElementById('whatsappPrivacyNote');
+      if (privNote) {
+        privNote.textContent = isAdmin
+          ? '🔒 واتساب الإدارة نشط ومخفي عن الزوار (الرسائل تصل إلى الرقم المحفوظ).'
+          : '🔒 رقم الواتساب مخفي عن الزوار؛ اضغط بدء محادثة واتساب لإرسال رسالتك مباشرة.';
+      }
       document.getElementById('footerDisclosureText').textContent = s.disclosureText;
-      document.getElementById('footerContactSummary').textContent = `واتساب: ${s.whatsappNumber || '—'}`;
+      document.getElementById('footerContactSummary').textContent = 'تواصل مباشر عبر واتساب المتجر';
     }
 
     function scrollToAdmin() {
@@ -2795,6 +2952,7 @@
 
     window.addEventListener('resize', () => {
       applyAdaptiveDeviceLayout();
+      updateAdminGuideVisibility(getCurrentUser());
     });
   </script>
 </body>

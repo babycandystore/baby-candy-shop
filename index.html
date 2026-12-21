@@ -1443,6 +1443,134 @@
       }
     }
 
+
+    /* معرض صور المنتج المتعدد ونافذة المعاينة */
+    .product-thumb-strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .product-thumb-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 2px;
+      cursor: pointer;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+    .product-thumb-btn.active {
+      border-color: var(--rose-deep);
+      box-shadow: 0 0 0 2px rgba(201, 75, 112, 0.18);
+    }
+    .product-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .product-main-img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .video-badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #fff0f5;
+      color: var(--rose-deep);
+      border: 1px solid #f4c6d5;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .preview-modal-card {
+      width: min(680px, 96vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+    }
+    .preview-hero-media {
+      background: linear-gradient(135deg, #fff6f9 0%, #f4fbf9 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preview-hero-media img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .preview-hero-media iframe,
+    .preview-hero-media video {
+      width: 100%;
+      height: 320px;
+      border: none;
+      border-radius: 12px;
+      background: #121017;
+    }
+    .upload-thumbs-preview {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .upload-thumb-item {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .upload-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .upload-thumb-remove {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(34, 31, 42, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .storage-meter-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+
   </style>
 </head>
 <body>
@@ -1804,6 +1932,21 @@
                 <label for="prodUrl">رابط الأفلييت المباشر</label>
                 <input type="url" id="prodUrl" class="input-control" required placeholder="https://www.amazon.com/..." />
               </div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="prodImageUrls">روابط صور إضافية للمنتج (سطر لكل صورة أو مفصولة بفاصلة)</label>
+                  <textarea id="prodImageUrls" rows="2" class="textarea-control" placeholder="https://.../angle1.jpg&#10;https://.../angle2.jpg"></textarea>
+                </div>
+                <div class="field-group">
+                  <label for="prodVideoUrl">رابط فيديو المنتج (YouTube / Shorts / MP4 اختياري)</label>
+                  <input type="url" id="prodVideoUrl" class="input-control" placeholder="https://www.youtube.com/shorts/... أو رابط MP4" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label>رفع صور من الجهاز (يتم ضغطها تلقائياً لتخفيف المساحة)</label>
+                <input type="file" id="prodImagesUpload" accept="image/*" multiple class="input-control" onchange="handleProductImagesUpload(event)" />
+                <div class="upload-thumbs-preview" id="prodUploadedThumbs"></div>
+              </div>
               <div class="field-group">
                 <label for="prodDesc">وصف مختصر للمنتج</label>
                 <textarea id="prodDesc" rows="2" class="textarea-control" required placeholder="اكتب وصفاً مختصراً يوضح فائدة المنتج للطفل..."></textarea>
@@ -1906,6 +2049,7 @@
 
           <!-- تبويب النسخ الاحتياطي JSON -->
           <div id="pane-backup" class="admin-pane" style="display:none;">
+            <div class="storage-meter-box" id="storageMeterBox">جارٍ حساب مساحة التخزين المحلية...</div>
             <p style="font-size:0.9rem; color:var(--muted);">
               صدّر نسخة احتياطية بصيغة <strong>JSON</strong> لحفظ المنتجات والإعدادات والاستفسارات، واستوردها على أي جهاز أو متصفح آخر بسهولة.
             </p>
@@ -2047,6 +2191,35 @@
           <button type="button" class="btn btn-secondary" onclick="closeMemberModal()">إغلاق</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة المنتج (معرض صور متعدد الزوايا + فيديو شورتس) -->
+  <div class="modal-backdrop" id="productPreviewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h3 id="previewTitle" style="margin:0; font-size:1.15rem;">معاينة المنتج</h3>
+          <div id="previewMeta" style="font-size:0.82rem; color:var(--muted);"></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeProductPreviewModal()">إغلاق ✕</button>
+      </div>
+
+      <div class="preview-hero-media" id="previewMediaStage"></div>
+
+      <div class="product-thumb-strip" id="previewThumbsStrip" style="justify-content:flex-start; margin-top:10px;"></div>
+
+      <p id="previewDesc" style="margin:12px 0; color:var(--muted); font-size:0.92rem;"></p>
+
+      <div class="price-row" style="margin-bottom:14px;">
+        <span>السعر التقريبي</span>
+        <span id="previewPrice">$0.00</span>
+      </div>
+
+      <div class="card-actions">
+        <a id="previewStoreLink" href="#" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary">الذهاب للمتجر</a>
+        <button type="button" class="btn btn-secondary" id="previewCopyBtn">نسخ الرابط</button>
+      </div>
     </div>
   </div>
 
@@ -2374,18 +2547,32 @@
       grid.innerHTML = items.map(item => {
         const storeClass = item.store === 'أمازون' ? 'store-amazon' : 'store-aliexpress';
         const safeUrl = escapeAttr(item.url);
+        const gallery = getProductImages(item);
+        const firstImg = gallery[0] || '';
+        const hasVideo = Boolean(item.videoUrl && item.videoUrl.trim());
+        const thumbsHtml = gallery.length > 1
+          ? `<div class="product-thumb-strip">${gallery.slice(0, 4).map((src, idx) =>
+              `<button type="button" class="product-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchCardSlide('${escapeAttr(item.id)}', ${idx}, this)" title="زاوية ${idx + 1}"><img src="${escapeAttr(src)}" alt="زاوية ${idx + 1}" onerror="this.parentElement.style.display='none'" /></button>`
+            ).join('')}</div>`
+          : '';
+        const visualHtml = firstImg
+          ? `<img id="cardMainImg-${escapeAttr(item.id)}" src="${escapeAttr(firstImg)}" alt="${escapeAttr(item.title)}" class="product-main-img" onerror="this.style.display='none'; document.getElementById('cardEmojiFallback-${escapeAttr(item.id)}').style.display='block';" />
+             <span id="cardEmojiFallback-${escapeAttr(item.id)}" class="product-emoji" style="display:none;">${escapeHtml(item.emoji || '🧸')}</span>`
+          : `<span class="product-emoji">${escapeHtml(item.emoji || '🧸')}</span>`;
         return `
           <article class="product-card">
             <div>
               <div class="product-top-meta">
                 <span class="store-tag ${storeClass}">${escapeHtml(item.store)}</span>
                 <span class="age-tag">${escapeHtml(item.ageGroup)}</span>
+                ${hasVideo ? `<span class="video-badge-chip">▶ فيديو</span>` : ''}
               </div>
-              <div class="product-visual-box" style="margin-top:12px;">
-                <span class="product-emoji">${escapeHtml(item.emoji || '🧸')}</span>
-                <span class="product-cat-label">${escapeHtml(item.category)}</span>
+              <div class="product-visual-box" style="margin-top:10px; padding:10px; cursor:pointer;" onclick="openProductPreviewModal('${escapeAttr(item.id)}')">
+                ${visualHtml}
+                ${thumbsHtml}
+                <span class="product-cat-label" style="display:block; margin-top:6px;">${escapeHtml(item.category)}${gallery.length > 1 ? ` • ${gallery.length} صور` : ''}</span>
               </div>
-              <div style="margin-top:12px;">
+              <div style="margin-top:10px;">
                 <h4>${escapeHtml(item.title)}</h4>
                 <p>${escapeHtml(item.description)}</p>
               </div>
@@ -2396,9 +2583,9 @@
                 <span>السعر التقريبي</span>
                 <span>$${Number(item.price).toFixed(2)}</span>
               </div>
-              <div class="card-actions" style="margin-top:12px;">
-                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary btn-sm" onclick="trackProductClick('${escapeAttr(item.id)}')">الذهاب للمتجر</a>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('${safeUrl}', 'تم نسخ رابط المنتج')">نسخ الرابط</button>
+              <div class="card-actions" style="margin-top:10px;">
+                <button type="button" class="btn btn-sky btn-sm" onclick="openProductPreviewModal('${escapeAttr(item.id)}')">${hasVideo ? 'معاينة + فيديو' : 'معاينة الصور'}</button>
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary btn-sm" onclick="trackProductClick('${escapeAttr(item.id)}')">المتجر</a>
               </div>
             </div>
           </article>
@@ -2552,6 +2739,11 @@
       }
 
       const idVal = document.getElementById('editProductId').value;
+      const urlImages = (document.getElementById('prodImageUrls').value || '')
+        .split(/[\n,]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const mergedImages = [...urlImages, ...pendingUploadedImages];
       const productObj = {
         id: idVal || ('p-' + Date.now()),
         title: document.getElementById('prodTitle').value.trim(),
@@ -2561,6 +2753,8 @@
         price: parseFloat(document.getElementById('prodPrice').value) || 0,
         emoji: document.getElementById('prodEmoji').value.trim() || '🧸',
         url: document.getElementById('prodUrl').value.trim(),
+        images: mergedImages,
+        videoUrl: (document.getElementById('prodVideoUrl').value || '').trim(),
         description: document.getElementById('prodDesc').value.trim()
       };
 
@@ -2578,6 +2772,7 @@
       resetProductForm();
       renderProducts();
       renderAdminProductsTable();
+      updateStorageMeter();
       refreshJsonPreview();
     }
 
@@ -2593,6 +2788,12 @@
       document.getElementById('prodEmoji').value = p.emoji || '🧸';
       document.getElementById('prodUrl').value = p.url;
       document.getElementById('prodDesc').value = p.description;
+      const imgs = getProductImages(p);
+      const remoteImgs = imgs.filter(src => !src.startsWith('data:'));
+      pendingUploadedImages = imgs.filter(src => src.startsWith('data:'));
+      document.getElementById('prodImageUrls').value = remoteImgs.join('\n');
+      document.getElementById('prodVideoUrl').value = p.videoUrl || '';
+      renderUploadedThumbs();
       document.getElementById('saveProductBtn').textContent = 'تحديث المنتج';
       switchAdminTab('products');
       document.getElementById('productForm').scrollIntoView({ behavior: 'smooth' });
@@ -2617,6 +2818,10 @@
       document.getElementById('productForm').reset();
       document.getElementById('prodPrice').value = '14.99';
       document.getElementById('prodEmoji').value = '🧸';
+      document.getElementById('prodImageUrls').value = '';
+      document.getElementById('prodVideoUrl').value = '';
+      pendingUploadedImages = [];
+      renderUploadedThumbs();
       document.getElementById('saveProductBtn').textContent = 'حفظ المنتج';
     }
 
@@ -3105,6 +3310,182 @@
           </tr>
         `).join('');
       }
+    }
+
+
+    let pendingUploadedImages = [];
+
+    function getProductImages(item) {
+      if (!item) return [];
+      if (Array.isArray(item.images) && item.images.length > 0) {
+        return item.images.filter(Boolean);
+      }
+      return item.image ? [item.image] : [];
+    }
+
+    function switchCardSlide(productId, idx, btnEl) {
+      const item = getProducts().find(p => p.id === productId);
+      if (!item) return;
+      const gallery = getProductImages(item);
+      const imgEl = document.getElementById(`cardMainImg-${productId}`);
+      if (imgEl && gallery[idx]) {
+        imgEl.style.display = 'block';
+        imgEl.src = gallery[idx];
+      }
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('.product-thumb-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(null);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProductImagesUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files.slice(0, 6)) {
+        const compressed = await compressImageFile(file, 800, 0.72);
+        if (compressed) pendingUploadedImages.push(compressed);
+      }
+      renderUploadedThumbs();
+      event.target.value = '';
+      showToast('تم ضغط وإرفاق الصور بنجاح');
+    }
+
+    function renderUploadedThumbs() {
+      const wrap = document.getElementById('prodUploadedThumbs');
+      if (!wrap) return;
+      wrap.innerHTML = pendingUploadedImages.map((src, idx) => `
+        <div class="upload-thumb-item">
+          <img src="${escapeAttr(src)}" alt="صورة ${idx + 1}" />
+          <button type="button" class="upload-thumb-remove" onclick="removeUploadedThumb(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeUploadedThumb(idx) {
+      pendingUploadedImages.splice(idx, 1);
+      renderUploadedThumbs();
+    }
+
+    function parseVideoEmbedUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return null;
+      const ytShorts = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/);
+      const ytWatch = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+      const ytShort = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+      const ytId = (ytShorts && ytShorts[1]) || (ytWatch && ytWatch[1]) || (ytShort && ytShort[1]);
+      if (ytId) {
+        return { type: 'iframe', src: `https://www.youtube.com/embed/${ytId}` };
+      }
+      if (/\.mp4(\?|$)/i.test(url)) {
+        return { type: 'video', src: url };
+      }
+      return { type: 'link', src: url };
+    }
+
+    let currentPreviewItem = null;
+
+    function openProductPreviewModal(productId) {
+      const item = getProducts().find(p => p.id === productId);
+      if (!item) return;
+      currentPreviewItem = item;
+      document.getElementById('previewTitle').textContent = item.title;
+      document.getElementById('previewMeta').textContent = `${item.store} • ${item.ageGroup} • ${item.category}`;
+      document.getElementById('previewDesc').textContent = item.description;
+      document.getElementById('previewPrice').textContent = `$${Number(item.price).toFixed(2)}`;
+      const linkEl = document.getElementById('previewStoreLink');
+      linkEl.href = item.url;
+      linkEl.onclick = () => trackProductClick(item.id);
+      document.getElementById('previewCopyBtn').onclick = () => copyText(item.url, 'تم نسخ رابط المنتج');
+
+      const gallery = getProductImages(item);
+      const hasVideo = Boolean(item.videoUrl && item.videoUrl.trim());
+      const thumbsStrip = document.getElementById('previewThumbsStrip');
+      let thumbsHtml = gallery.map((src, idx) =>
+        `<button type="button" class="product-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="showPreviewSlide(${idx}, this)"><img src="${escapeAttr(src)}" alt="زاوية ${idx + 1}" /></button>`
+      ).join('');
+      if (hasVideo) {
+        thumbsHtml += `<button type="button" class="product-thumb-btn" id="previewVideoTabBtn" onclick="showPreviewVideo(this)" title="فيديو المنتج">▶</button>`;
+      }
+      thumbsStrip.innerHTML = thumbsHtml;
+
+      if (gallery.length > 0) {
+        showPreviewSlide(0);
+      } else if (hasVideo) {
+        showPreviewVideo(document.getElementById('previewVideoTabBtn'));
+      } else {
+        document.getElementById('previewMediaStage').innerHTML = `<div style="font-size:4rem;">${escapeHtml(item.emoji || '🧸')}</div>`;
+      }
+
+      document.getElementById('productPreviewModal').classList.add('open');
+    }
+
+    function showPreviewSlide(idx, btnEl) {
+      if (!currentPreviewItem) return;
+      const gallery = getProductImages(currentPreviewItem);
+      const stage = document.getElementById('previewMediaStage');
+      if (gallery[idx]) {
+        stage.innerHTML = `<img src="${escapeAttr(gallery[idx])}" alt="زاوية ${idx + 1}" />`;
+      }
+      document.querySelectorAll('#previewThumbsStrip .product-thumb-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function showPreviewVideo(btnEl) {
+      if (!currentPreviewItem) return;
+      const stage = document.getElementById('previewMediaStage');
+      const vid = parseVideoEmbedUrl(currentPreviewItem.videoUrl);
+      if (!vid) return;
+      if (vid.type === 'iframe') {
+        stage.innerHTML = `<iframe src="${escapeAttr(vid.src)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (vid.type === 'video') {
+        stage.innerHTML = `<video src="${escapeAttr(vid.src)}" controls autoplay playsinline></video>`;
+      } else {
+        stage.innerHTML = `<div style="text-align:center;"><p>رابط الفيديو الخارجي:</p><a href="${escapeAttr(vid.src)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">فتح الفيديو في نافذة جديدة</a></div>`;
+      }
+      document.querySelectorAll('#previewThumbsStrip .product-thumb-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function closeProductPreviewModal() {
+      const stage = document.getElementById('previewMediaStage');
+      if (stage) stage.innerHTML = '';
+      document.getElementById('productPreviewModal').classList.remove('open');
+    }
+
+    function updateStorageMeter() {
+      const box = document.getElementById('storageMeterBox');
+      if (!box) return;
+      let totalBytes = 0;
+      Object.values(STORAGE_KEYS).forEach(k => {
+        const v = localStorage.getItem(k);
+        if (v) totalBytes += v.length * 2;
+      });
+      const kb = (totalBytes / 1024).toFixed(1);
+      const approxLimitKb = 5120;
+      const pct = Math.min(100, Math.round((totalBytes / 1024 / approxLimitKb) * 100));
+      box.innerHTML = `<strong>مساحة التخزين المحلية المستخدمة:</strong> ${kb} KB (~${pct}% من الحد التقريبي 5 MB). يُنصح باستخدام روابط صور خارجية أو صور مضغوطة لتسهيل تصدير JSON.`;
     }
 
     function renderAll() {

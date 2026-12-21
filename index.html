@@ -1284,6 +1284,156 @@
       grid-template-columns: 1fr;
     }
 
+
+    /* ألوان وأناقة أزرار الهيدر والانتقال ناحية اليسار */
+    .header-right-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-right: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a.nav-pill-products {
+      background: #fff0f5;
+      color: #c94b70;
+      border: 1px solid #f4c6d5;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .nav-links a.nav-pill-products:hover {
+      background: #c94b70;
+      color: #fff;
+    }
+
+    .nav-links a.nav-pill-gifts {
+      background: #f0f6ff;
+      color: #2f6ec4;
+      border: 1px solid #c7defc;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .nav-links a.nav-pill-gifts:hover {
+      background: #2f6ec4;
+      color: #fff;
+    }
+
+    .nav-links a.nav-pill-tools {
+      background: #eefaf6;
+      color: #248a6f;
+      border: 1px solid #bfe9dd;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .nav-links a.nav-pill-tools:hover {
+      background: #248a6f;
+      color: #fff;
+    }
+
+    /* شريط الأخبار المتحرك (عربي / إنجليزي + لوجو أمازون وعلي إكسبريس) */
+    .marquee-strip {
+      background: linear-gradient(90deg, #fff5f8 0%, #fffdf5 50%, #f2fbf8 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      width: max-content;
+      white-space: nowrap;
+      animation: babyCandyMarquee 22s linear infinite alternate;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes babyCandyMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(28%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .mini-logo-amazon {
+      background: #fff4df;
+      color: #111111;
+      border: 1px solid #f0b429;
+    }
+    .mini-logo-amazon span.amz-dot {
+      color: #ff9900;
+      font-weight: 900;
+    }
+
+    .mini-logo-aliexpress {
+      background: #fff0ef;
+      color: #d62828;
+      border: 1px solid #f5b7b1;
+    }
+
+    /* الفوتر: زر الإدارة في المنتصف بمسافة مريحة بين بيبي كاندي وزين كاندي */
+    .footer-bottom-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-center-admin {
+      text-align: center;
+    }
+
+    .footer-left-brand {
+      text-align: left;
+    }
+
+    @media (max-width: 768px) {
+      .footer-bottom-row {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .footer-left-brand {
+        text-align: center;
+      }
+      .header-right-group {
+        margin-right: 0;
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1324,25 +1474,32 @@
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="التنقل الرئيسي">
-        <a href="#catalog">المنتجات</a>
-        <a href="#siblings">هدايا الإخوة</a>
-        <a href="#tools">الواتساب والـ QR</a>
-        <a href="#admin-section" style="display:none;">الإدارة والأمان</a>
-      </nav>
+      <div class="header-right-group">
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+          <a href="#catalog" class="nav-pill-products">المنتجات</a>
+          <a href="#siblings" class="nav-pill-gifts">ركن الهدايا</a>
+          <a href="#tools" class="nav-pill-tools">الواتساب والـ QR</a>
+          <a href="#admin-section" style="display:none;">الإدارة والأمان</a>
+        </nav>
 
-      <div class="header-actions" id="headerAuthActions"></div>
+        <div class="header-actions" id="headerAuthActions"></div>
+      </div>
     </div>
   </header>
 
-  <!-- شريط حالة الجلسة والصلاحيات -->
-  <div class="status-strip">
-    <div class="container status-strip-inner">
-      <div id="sessionStatusText">جارٍ التحقق من حالة الجلسة...</div>
-      <div class="filter-row">
-        <button class="btn btn-primary btn-sm" type="button" onclick="openMemberModal('register')">تسجيل عضوية جديدة</button>
-        <button class="btn btn-secondary btn-sm" type="button" onclick="openMemberModal('login')">دخول الأعضاء</button>
-      </div>
+  <!-- شريط متحرك بالعربي والإنجليزي مع لوجو أمازون وعلي إكسبريس -->
+  <div class="marquee-strip" aria-label="شريط المجتمع والشركاء">
+    <div class="marquee-track">
+      <span class="marquee-item">
+        <span>✨ انضم مجاناً لمجتمع <strong>بيبي كاندي</strong> لمتابعة أحدث الترشيحات والعروض</span>
+        <span class="mini-brand-logo mini-logo-amazon">amazon<span class="amz-dot">.</span></span>
+        <span class="mini-brand-logo mini-logo-aliexpress">AliExpress</span>
+      </span>
+      <span class="marquee-item" dir="ltr">
+        <span>✨ Join <strong>Baby Candy</strong> community for free to follow the latest curated picks &amp; offers</span>
+        <span class="mini-brand-logo mini-logo-amazon">amazon<span class="amz-dot">.</span></span>
+        <span class="mini-brand-logo mini-logo-aliexpress">AliExpress</span>
+      </span>
     </div>
   </div>
 
@@ -1353,14 +1510,14 @@
     <section class="hero">
       <div class="hero-card full-width-hero" id="heroCardBox">
         <div>
-          <div class="hero-kicker">✨ متجر أفلييت أطفال عصري (0 – 5 سنوات + هدايا الإخوة)</div>
+          <div class="hero-kicker" style="font-size:0.74rem; padding:3px 10px;">✨ متجر أفلييت عصري</div>
           <h2>اختيارات ذكية ومبهجة للأطفال، منسقة بأسلوب عالمي سهل التصفح</h2>
           <p>
             يجمع متجر <strong>بيبي كاندي</strong> ترشيحات عملية وآمنة من أمازون وعلي إكسبريس بالتكامل مع محتوى وترشيحات <strong>زين كاندي</strong>؛ لخدمة الأمهات وأفراد الأسرة، وتسهيل اختيار هدايا لطيفة للإخوة والأخوات الأصغر سناً.
           </p>
           <div class="hero-cta-row">
             <a href="#catalog" class="btn btn-primary">تصفح المنتجات المختارة</a>
-            <a href="#siblings" class="btn btn-sky">ركن هدايا الإخوة (10–13 سنة)</a>
+            <a href="#siblings" class="btn btn-sky">ركن الهدايا</a>
             <button type="button" class="btn btn-mint" onclick="quickWhatsappInquiry()">تواصل واتساب</button>
           </div>
           <div class="hero-highlights admin-only-stats" id="adminOnlyHeroStats">
@@ -1456,7 +1613,7 @@
       <div class="sibling-box">
         <div class="section-head" style="margin-bottom: 6px;">
           <div>
-            <h3>🎁 ركن هدايا الإخوة والأخوات (للأطفال من 10 إلى 13 سنة)</h3>
+            <h3>🎁 ركن الهدايا</h3>
             <p>أفكار بسيطة ومناسبة لميزانية الأخ أو الأخت لاختيار هدية لطيفة ومبهجة للطفل الأصغر</p>
           </div>
           <button type="button" class="btn btn-sky btn-sm" onclick="filterSiblingGifts()">عرض منتجات الهدايا</button>
@@ -1806,11 +1963,12 @@
       <div class="disclosure-box" id="footerDisclosureText">
         تنويه التسويق بالعمولة: قد يحصل متجر بيبي كاندي وواجهة زين كاندي على عمولة من خلال روابط الشراكة مع المتاجر التابعة مثل أمازون وعلي إكسبريس دون أي تكلفة إضافية على المشتري.
       </div>
-      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span><strong>بيبي كاندي | Baby Candy</strong> — <button type="button" onclick="toggleFooterAdminPanel()" style="background:rgba(255,255,255,0.1); color:#ffd6e3; border:1px solid rgba(255,255,255,0.2); border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;">🔐 الإدارة</button> — <strong>زين كاندي | Zain Candy</strong></span>
+      <div class="footer-bottom-row">
+        <div><strong>بيبي كاندي | Baby Candy</strong></div>
+        <div class="footer-center-admin">
+          <button type="button" onclick="toggleFooterAdminPanel()" style="background:rgba(255,255,255,0.1); color:#ffd6e3; border:1px solid rgba(255,255,255,0.22); border-radius:999px; padding:3px 14px; font-size:0.8rem; font-weight:700; cursor:pointer;">🔐 الإدارة</button>
         </div>
-        <div id="footerContactSummary"></div>
+        <div class="footer-left-brand"><strong>زين كاندي | Zain Candy</strong></div>
       </div>
     </div>
   </footer>
@@ -2658,8 +2816,8 @@
       updateAdminGuideVisibility(currentUser);
 
       if (users.length === 0) {
-        authActions.innerHTML = `<button type="button" class="btn btn-primary btn-sm" onclick="openMemberModal('register')">تسجيل عضوية</button>`;
-        statusText.innerHTML = getMemberStatusLine();
+        authActions.innerHTML = `<button type="button" class="btn btn-primary btn-sm" onclick="openMemberModal('register')">تسجيل عضوية</button><button type="button" class="btn btn-secondary btn-sm" onclick="openMemberModal('login')">دخول الأعضاء</button>`;
+        if (statusText) statusText.innerHTML = getMemberStatusLine();
         adminBadge.innerHTML = `<span class="badge badge-guest">متاح للمالك فقط</span>`;
         adminContent.style.display = 'none';
         lockedNotice.style.display = 'block';
@@ -2672,7 +2830,7 @@
           <span class="badge ${roleBadgeClass}">${escapeHtml(currentUser.username)} • ${escapeHtml(currentUser.role)}</span>
           <button type="button" class="btn btn-secondary btn-sm" onclick="logoutUser()">خروج</button>
         `;
-        statusText.innerHTML = `مسجل الدخول كـ: <span class="badge ${roleBadgeClass}">${escapeHtml(currentUser.role)}</span> — وضع الموقع: <strong>${settings.accessMode === 'owner_only' ? 'مقفل للزوار' : 'مفتوح للزوار'}</strong>`;
+        if (statusText) statusText.innerHTML = `مسجل الدخول كـ: <span class="badge ${roleBadgeClass}">${escapeHtml(currentUser.role)}</span> — وضع الموقع: <strong>${settings.accessMode === 'owner_only' ? 'مقفل للزوار' : 'مفتوح للزوار'}</strong>`;
         adminBadge.innerHTML = `<span class="badge ${roleBadgeClass}">${escapeHtml(currentUser.role)}</span>`;
         adminContent.style.display = 'block';
         lockedNotice.style.display = 'none';
@@ -2681,9 +2839,9 @@
         if (activeMem) {
           authActions.innerHTML = `<span class="member-pill">عضو: ${escapeHtml(activeMem.name)}</span><button type="button" class="btn btn-secondary btn-sm" onclick="logoutMember()">خروج</button>`;
         } else {
-          authActions.innerHTML = `<button type="button" class="btn btn-primary btn-sm" onclick="openMemberModal('register')">تسجيل عضوية</button>`;
+          authActions.innerHTML = `<button type="button" class="btn btn-primary btn-sm" onclick="openMemberModal('register')">تسجيل عضوية</button><button type="button" class="btn btn-secondary btn-sm" onclick="openMemberModal('login')">دخول الأعضاء</button>`;
         }
-        statusText.innerHTML = getMemberStatusLine();
+        if (statusText) statusText.innerHTML = getMemberStatusLine();
         adminBadge.innerHTML = `<span class="badge badge-guest">محمي للمالك</span>`;
         adminContent.style.display = 'none';
         lockedNotice.style.display = 'block';
@@ -2712,7 +2870,7 @@
           : '🔒 رقم الواتساب مخفي عن الزوار؛ اضغط بدء محادثة واتساب لإرسال رسالتك مباشرة.';
       }
       document.getElementById('footerDisclosureText').textContent = s.disclosureText;
-      document.getElementById('footerContactSummary').textContent = 'تواصل مباشر عبر واتساب المتجر';
+      const fcs = document.getElementById('footerContactSummary'); if (fcs) fcs.textContent = 'تواصل مباشر عبر واتساب المتجر';
     }
 
     function toggleFooterAdminPanel() {

@@ -1352,13 +1352,14 @@
     .marquee-track {
       display: flex;
       align-items: center;
-      gap: 36px;
+      gap: 44px;
       width: max-content;
       white-space: nowrap;
-      animation: babyCandyMarquee 22s linear infinite alternate;
-      font-size: 0.84rem;
+      animation: babyCandyMarquee 16s linear infinite;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink);
+      will-change: transform;
     }
 
     .marquee-strip:hover .marquee-track {
@@ -1367,7 +1368,15 @@
 
     @keyframes babyCandyMarquee {
       0% { transform: translateX(0%); }
-      100% { transform: translateX(28%); }
+      100% { transform: translateX(50%); }
+    }
+
+    .marquee-en-text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      color: #1f1b24;
     }
 
     .marquee-item {
@@ -1494,11 +1503,25 @@
         <span>✨ انضم مجاناً لمجتمع <strong>بيبي كاندي</strong> لمتابعة أحدث الترشيحات والعروض</span>
         <span class="mini-brand-logo mini-logo-amazon">amazon<span class="amz-dot">.</span></span>
         <span class="mini-brand-logo mini-logo-aliexpress">AliExpress</span>
+        <span style="font-size:1.05rem;">🧸 🍼 🎈 🎀</span>
       </span>
       <span class="marquee-item" dir="ltr">
-        <span>✨ Join <strong>Baby Candy</strong> community for free to follow the latest curated picks &amp; offers</span>
+        <span class="marquee-en-text">✨ Join <strong>Baby Candy</strong> community for free to follow the latest curated picks &amp; offers</span>
         <span class="mini-brand-logo mini-logo-amazon">amazon<span class="amz-dot">.</span></span>
         <span class="mini-brand-logo mini-logo-aliexpress">AliExpress</span>
+        <span style="font-size:1.05rem;">👶 🍭 🧩 🎁</span>
+      </span>
+      <span class="marquee-item">
+        <span>✨ انضم مجاناً لمجتمع <strong>بيبي كاندي</strong> لمتابعة أحدث الترشيحات والعروض</span>
+        <span class="mini-brand-logo mini-logo-amazon">amazon<span class="amz-dot">.</span></span>
+        <span class="mini-brand-logo mini-logo-aliexpress">AliExpress</span>
+        <span style="font-size:1.05rem;">🧸 🍼 🎈 🎀</span>
+      </span>
+      <span class="marquee-item" dir="ltr">
+        <span class="marquee-en-text">✨ Join <strong>Baby Candy</strong> community for free to follow the latest curated picks &amp; offers</span>
+        <span class="mini-brand-logo mini-logo-amazon">amazon<span class="amz-dot">.</span></span>
+        <span class="mini-brand-logo mini-logo-aliexpress">AliExpress</span>
+        <span style="font-size:1.05rem;">👶 🍭 🧩 🎁</span>
       </span>
     </div>
   </div>
